@@ -1,0 +1,126 @@
+@use 'variables' as *;
+
+.jobs-table {
+  overflow-x: auto;
+  margin-bottom: 40px;
+  border: 1px solid $border;
+  border-radius: $radius;
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  &__head-row {
+    border-bottom: 1px solid $border;
+    background: $bg-secondary;
+  }
+
+  &__header {
+    padding: 10px 14px;
+    color: $text-muted;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  &__cell {
+    padding: 12px 14px;
+    border-bottom: 1px solid $border;
+    vertical-align: middle;
+  }
+
+  &__body tr:last-child &__cell {
+    border-bottom: none;
+  }
+
+  &__row {
+    cursor: pointer;
+    transition: background 0.1s;
+
+    &:hover {
+      background: $bg-secondary;
+    }
+
+    &:hover .jobs-table__row-number {
+      color: $accent;
+    }
+  }
+
+  &__row-number {
+    color: $text-muted;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__title {
+    max-width: 320px;
+    color: $text;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &__title-text {
+    display: block;
+  }
+
+  &__description {
+    display: block;
+    margin-top: 2px;
+    max-width: 300px;
+    overflow: hidden;
+    color: $text-muted;
+    font-size: 11px;
+    font-weight: 400;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__company {
+    color: $text;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  &__location,
+  &__time {
+    color: $text-muted;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  &__salary {
+    color: $success;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    &--empty {
+      color: $text-muted;
+      opacity: 0.4;
+    }
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid $border;
+    border-radius: $radius-small;
+    background: transparent;
+    color: $text-muted;
+    text-decoration: none;
+    transition: all 0.15s;
+
+    &:hover {
+      border-color: $accent;
+      background: $accent-dim;
+      color: $accent;
+    }
+  }
+}

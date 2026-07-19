@@ -1,0 +1,102 @@
+@use 'variables' as *;
+
+.filters-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+
+  &__search {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+    max-width: 380px;
+  }
+
+  &__search-icon {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    color: $text-muted;
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+
+  &__search-input {
+    width: 100%;
+    padding: 8px 12px 8px 34px;
+    border: 1px solid $border;
+    border-radius: $radius-small;
+    background: $bg-secondary;
+    color: $text;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+
+    &:focus {
+      border-color: $accent;
+    }
+  }
+
+  &__group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  &__label {
+    color: $text-muted;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  &__button {
+    padding: 4px 10px;
+    border: 1px solid $border;
+    border-radius: 20px;
+    background: transparent;
+    color: $text-muted;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+
+    &:hover {
+      border-color: $accent;
+      color: $accent;
+    }
+
+    &--active {
+      border-color: $accent;
+      background: $accent-dim;
+      color: $accent;
+    }
+  }
+
+  &__clear {
+    padding: 4px 6px;
+    border: none;
+    border-radius: 4px;
+    background: none;
+    color: $text-muted;
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.15s;
+
+    &::before {
+      content: '✕';
+      margin-right: 6px;
+    }
+
+    &:hover {
+      color: $text;
+    }
+  }
+}

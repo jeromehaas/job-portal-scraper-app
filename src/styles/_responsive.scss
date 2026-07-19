@@ -1,0 +1,33 @@
+@use 'variables' as *;
+
+@media (max-width: 1024px) {
+  .jobs-table__header--tags,
+  .jobs-table__cell--tags {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .page__container {
+    padding: 0 16px;
+  }
+
+  .stats-bar {
+    gap: 16px;
+  }
+
+  .jobs-table__header--row-number,
+  .jobs-table__cell--row-number,
+  .jobs-table__header--location,
+  .jobs-table__cell--location,
+  .jobs-table__header--tags,
+  .jobs-table__cell--tags,
+  .jobs-table__header--source,
+  .jobs-table__cell--source {
+    display: none;
+  }
+
+  .jobs-table__title {
+    max-width: 200px;
+  }
+}

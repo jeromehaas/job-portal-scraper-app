@@ -1,0 +1,19 @@
+@use 'variables' as *;
+
+.page {
+  &__container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  &__main {
+    padding-bottom: 40px;
+  }
+
+  &__result-info {
+    padding: 8px 0 0;
+    color: $text-muted;
+    font-size: 12px;
+  }
+}

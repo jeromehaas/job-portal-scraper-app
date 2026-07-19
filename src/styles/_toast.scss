@@ -1,0 +1,35 @@
+@use 'variables' as *;
+
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  max-width: 400px;
+  padding: 12px 18px;
+  border: 1px solid $border;
+  border-radius: $radius;
+  background: $bg-secondary;
+  box-shadow: $shadow;
+  color: $text;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(100px);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &--success {
+    border-color: rgba(63, 185, 80, 0.4);
+    color: $success;
+  }
+
+  &--error {
+    border-color: rgba(248, 81, 73, 0.4);
+    color: $danger;
+  }
+}

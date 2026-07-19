@@ -1,0 +1,764 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+*::-webkit-scrollbar-button {
+    width: 8px;
+    height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: #30363d;
+    border-radius: 4px;
+    cursor: grab;
+}
+
+*::-webkit-scrollbar-thumb:active {
+    cursor: grabbing;
+}
+
+*::-webkit-scrollbar-track {
+    background: 4px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+*::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+html,
+body {
+    min-height: 100vh;
+}
+
+body {
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.page__container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.page__main {
+    padding-bottom: 40px;
+}
+
+.page__result-info {
+    padding: 8px 0 0;
+    color: #8b949e;
+    font-size: 12px;
+}
+
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 20px 0;
+    border-bottom: 1px solid #30363d;
+    background: rgba(13, 17, 23, 0.95);
+    backdrop-filter: blur(12px);
+}
+
+.app-header__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.app-header__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.app-header__title {
+    color: #e6edf3;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.app-header__flag {
+    margin-right: 4px;
+}
+
+.app-header__accent {
+    color: #58a6ff;
+}
+
+.app-header__subtitle {
+    color: #8b949e;
+    font-size: 13px;
+}
+
+.app-header__status {
+    margin-top: 2px;
+    color: #8b949e;
+    font-size: 12px;
+}
+
+.app-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: 1px solid #30363d;
+    border-radius: 5px;
+    background: #21262d;
+    color: #e6edf3;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.button:hover {
+    border-color: #58a6ff;
+    background: rgba(88, 166, 255, 0.12);
+    color: #58a6ff;
+}
+
+.button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.button--primary {
+    border-color: #58a6ff;
+    background: #58a6ff;
+    color: #0d1117;
+    font-weight: 600;
+}
+
+.button--primary:hover {
+    border-color: #79b8ff;
+    background: #79b8ff;
+    color: #0d1117;
+}
+
+.button__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 14px;
+    min-height: 14px;
+}
+
+.button__spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(13, 17, 23, 0.25);
+    border-top-color: #0d1117;
+    border-radius: 50%;
+    animation: button-spinner-spin 0.7s linear infinite;
+}
+
+@keyframes button-spinner-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.stats-bar {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 14px 0;
+    border-bottom: 1px solid #30363d;
+}
+
+.stats-bar__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stats-bar__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.stats-bar__dot--accent {
+    background: #58a6ff;
+}
+
+.stats-bar__dot--success {
+    background: #3fb950;
+}
+
+.stats-bar__dot--info {
+    background: #bc8cff;
+}
+
+.stats-bar__value {
+    color: #e6edf3;
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.stats-bar__label {
+    color: #8b949e;
+    font-size: 12px;
+}
+
+.filters-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 16px 0;
+}
+
+.filters-bar__search {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+    max-width: 380px;
+}
+
+.filters-bar__search-icon {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    color: #8b949e;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.filters-bar__search-input {
+    width: 100%;
+    padding: 8px 12px 8px 34px;
+    border: 1px solid #30363d;
+    border-radius: 5px;
+    background: #161b22;
+    color: #e6edf3;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.filters-bar__search-input::placeholder {
+    color: #8b949e;
+}
+
+.filters-bar__search-input:focus {
+    border-color: #58a6ff;
+}
+
+.filters-bar__group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.filters-bar__label {
+    color: #8b949e;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.filters-bar__button {
+    padding: 4px 10px;
+    border: 1px solid #30363d;
+    border-radius: 20px;
+    background: transparent;
+    color: #8b949e;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.filters-bar__button:hover {
+    border-color: #58a6ff;
+    color: #58a6ff;
+}
+
+.filters-bar__button--active {
+    border-color: #58a6ff;
+    background: rgba(88, 166, 255, 0.12);
+    color: #58a6ff;
+}
+
+.filters-bar__clear {
+    padding: 4px 6px;
+    border: none;
+    border-radius: 4px;
+    background: none;
+    color: #8b949e;
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.filters-bar__clear::before {
+    content: "✕";
+    margin-right: 6px;
+}
+
+.filters-bar__clear:hover {
+    color: #e6edf3;
+}
+
+.jobs-table {
+    overflow-x: auto;
+    margin-bottom: 40px;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    height: calc(100vh - 280px);
+}
+
+.jobs-table__table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.jobs-table__head-row {
+    border-bottom: 1px solid #30363d;
+    background: #161b22;
+}
+
+.jobs-table__header {
+    padding: 10px 14px;
+    color: #8b949e;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+.jobs-table__cell {
+    padding: 12px 14px;
+    border-bottom: 1px solid #30363d;
+    vertical-align: middle;
+}
+
+.jobs-table__body tr:last-child .jobs-table__cell {
+    border-bottom: none;
+}
+
+.jobs-table__row {
+    cursor: pointer;
+    transition: background 0.1s;
+}
+
+.jobs-table__row:hover {
+    background: #161b22;
+}
+
+.jobs-table__row:hover .jobs-table__row-number {
+    color: #58a6ff;
+}
+
+.jobs-table__row-number {
+    color: #8b949e;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.jobs-table__title {
+    max-width: 320px;
+    color: #e6edf3;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.jobs-table__title-text {
+    display: block;
+}
+
+.jobs-table__description {
+    display: block;
+    margin-top: 2px;
+    max-width: 300px;
+    overflow: hidden;
+    color: #8b949e;
+    font-size: 11px;
+    font-weight: 400;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.jobs-table__company {
+    color: #e6edf3;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.jobs-table__location, .jobs-table__time {
+    color: #8b949e;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.jobs-table__salary {
+    color: #3fb950;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.jobs-table__salary--empty {
+    color: #8b949e;
+    opacity: 0.4;
+}
+
+.jobs-table__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid #30363d;
+    border-radius: 5px;
+    background: transparent;
+    color: #8b949e;
+    text-decoration: none;
+    transition: all 0.15s;
+}
+
+.jobs-table__link:hover {
+    border-color: #58a6ff;
+    background: rgba(88, 166, 255, 0.12);
+    color: #58a6ff;
+}
+
+.job-tags {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    max-width: 240px;
+}
+
+.job-tags__tag {
+    padding: 2px 8px;
+    border: 1px solid #30363d;
+    border-radius: 20px;
+    background: #21262d;
+    color: #8b949e;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.job-tags__tag:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+}
+
+.job-tags__tag--javascript {
+    border-color: rgba(240, 219, 79, 0.25);
+    background: rgba(240, 219, 79, 0.15);
+    color: #f0db4f;
+}
+
+.job-tags__tag--typescript {
+    border-color: rgba(49, 120, 198, 0.25);
+    background: rgba(49, 120, 198, 0.15);
+    color: #5d9fd1;
+}
+
+.job-tags__tag--python {
+    border-color: rgba(55, 118, 171, 0.25);
+    background: rgba(55, 118, 171, 0.15);
+    color: #4b9cd3;
+}
+
+.job-tags__tag--react {
+    border-color: rgba(97, 218, 251, 0.2);
+    background: rgba(97, 218, 251, 0.12);
+    color: #61dafb;
+}
+
+.job-tags__tag--nodejs {
+    border-color: rgba(104, 160, 99, 0.25);
+    background: rgba(104, 160, 99, 0.15);
+    color: #68a063;
+}
+
+.job-tags__tag--vue {
+    border-color: rgba(65, 184, 131, 0.2);
+    background: rgba(65, 184, 131, 0.12);
+    color: #41b883;
+}
+
+.job-tags__tag--angular {
+    border-color: rgba(221, 0, 49, 0.2);
+    background: rgba(221, 0, 49, 0.12);
+    color: #dd0031;
+}
+
+.job-tags__tag--java {
+    border-color: rgba(237, 139, 0, 0.2);
+    background: rgba(237, 139, 0, 0.12);
+    color: #ed8b00;
+}
+
+.job-tags__tag--csharp {
+    border-color: rgba(104, 33, 122, 0.25);
+    background: rgba(104, 33, 122, 0.15);
+    color: #9b4dca;
+}
+
+.job-tags__tag--golang {
+    border-color: rgba(0, 173, 216, 0.2);
+    background: rgba(0, 173, 216, 0.12);
+    color: #00add8;
+}
+
+.job-tags__tag--rust {
+    border-color: rgba(206, 74, 36, 0.2);
+    background: rgba(206, 74, 36, 0.12);
+    color: #ce4a24;
+}
+
+.job-tags__tag--docker {
+    border-color: rgba(0, 145, 224, 0.2);
+    background: rgba(0, 145, 224, 0.12);
+    color: #0091e0;
+}
+
+.job-tags__tag--kubernetes {
+    border-color: rgba(50, 108, 229, 0.2);
+    background: rgba(50, 108, 229, 0.12);
+    color: #326ce5;
+}
+
+.job-tags__tag--aws {
+    border-color: rgba(255, 153, 0, 0.2);
+    background: rgba(255, 153, 0, 0.12);
+    color: #ff9900;
+}
+
+.job-tags__tag--azure {
+    border-color: rgba(0, 120, 212, 0.2);
+    background: rgba(0, 120, 212, 0.12);
+    color: #0078d4;
+}
+
+.job-tags__tag--sql {
+    border-color: rgba(0, 120, 174, 0.2);
+    background: rgba(0, 120, 174, 0.12);
+    color: #0078ae;
+}
+
+.job-tags__tag--remote {
+    border-color: rgba(63, 185, 80, 0.2);
+    background: rgba(63, 185, 80, 0.12);
+    color: #3fb950;
+}
+
+.job-tags__tag--hybrid {
+    border-color: rgba(210, 153, 34, 0.2);
+    background: rgba(210, 153, 34, 0.12);
+    color: #d29922;
+}
+
+.source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border: 1px solid #30363d;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.source-badge__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.source-badge--swissdevjobs {
+    border-color: rgba(16, 101, 188, 0.3);
+    background: rgba(16, 101, 188, 0.15);
+    color: #5ca0e0;
+}
+
+.source-badge--swissdevjobs .source-badge__dot {
+    background: #1065bc;
+}
+
+.source-badge--jobsch {
+    border-color: rgba(255, 51, 51, 0.2);
+    background: rgba(255, 51, 51, 0.12);
+    color: #ff5555;
+}
+
+.source-badge--jobsch .source-badge__dot {
+    background: #ff3333;
+}
+
+.source-badge--jobscout24 {
+    border-color: rgba(0, 157, 224, 0.2);
+    background: rgba(0, 157, 224, 0.12);
+    color: #00bfff;
+}
+
+.source-badge--jobscout24 .source-badge__dot {
+    background: #009de0;
+}
+
+.source-badge--indeed {
+    border-color: rgba(44, 94, 255, 0.2);
+    background: rgba(44, 94, 255, 0.12);
+    color: #6e8bff;
+}
+
+.source-badge--indeed .source-badge__dot {
+    background: #2c5eff;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 80px 24px;
+    text-align: center;
+}
+
+.empty-state__icon {
+    font-size: 48px;
+    opacity: 0.5;
+}
+
+.empty-state__title {
+    color: #e6edf3;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.empty-state__subtitle {
+    max-width: 380px;
+    color: #8b949e;
+    font-size: 14px;
+}
+
+.toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1000;
+    max-width: 400px;
+    padding: 12px 18px;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    background: #161b22;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    color: #e6edf3;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(100px);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.toast--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast--success {
+    border-color: rgba(63, 185, 80, 0.4);
+    color: #3fb950;
+}
+
+.toast--error {
+    border-color: rgba(248, 81, 73, 0.4);
+    color: #f85149;
+}
+
+.app-footer {
+    padding: 20px;
+    border-top: 1px solid #30363d;
+    color: #8b949e;
+    font-size: 11px;
+    text-align: center;
+}
+
+.app-footer__link {
+    color: #58a6ff;
+    text-decoration: none;
+}
+
+.app-footer__link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+    .jobs-table__header--tags,
+    .jobs-table__cell--tags {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .page__container {
+        padding: 0 16px;
+    }
+
+    .stats-bar {
+        gap: 16px;
+    }
+
+    .jobs-table__header--row-number,
+    .jobs-table__cell--row-number,
+    .jobs-table__header--location,
+    .jobs-table__cell--location,
+    .jobs-table__header--tags,
+    .jobs-table__cell--tags,
+    .jobs-table__header--source,
+    .jobs-table__cell--source {
+        display: none;
+    }
+
+    .jobs-table__title {
+        max-width: 200px;
+    }
+}

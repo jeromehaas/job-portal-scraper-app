@@ -1,0 +1,18 @@
+@use 'variables' as *;
+
+.app-footer {
+  padding: 20px;
+  border-top: 1px solid $border;
+  color: $text-muted;
+  font-size: 11px;
+  text-align: center;
+
+  &__link {
+    color: $accent;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

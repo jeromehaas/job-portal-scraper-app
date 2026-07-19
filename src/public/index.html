@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Swiss developer job tracker with scraping support for multiple job boards."/>
+  <title>Job Hunter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body class="page">
+  <header class="app-header">
+    <div class="page__container app-header__container">
+      <div class="app-header__brand">
+        <h1 class="app-header__title">Job Hunter</h1>
+        <p class="app-header__subtitle">Developer jobs in Switzerland - freshly scraped!</p>
+        <p class="app-header__status" id="lastScraped">Loading status...</p>
+      </div>
+      <div class="app-header__actions">
+        <button class="button button--primary" id="refreshButton" type="button">
+          <span class="button__label" id="refreshLabel">Refresh Jobs</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="page__main">
+    <div class="page__container">
+      <section class="stats-bar" aria-label="Job statistics">
+        <div class="stats-bar__item">
+          <span class="stats-bar__dot stats-bar__dot--accent"></span>
+          <span class="stats-bar__value" id="totalCount">-</span>
+          <span class="stats-bar__label">jobs found</span>
+        </div>
+        <div class="stats-bar__item">
+          <span class="stats-bar__dot stats-bar__dot--success"></span>
+          <span class="stats-bar__value" id="sourcesCount">-</span>
+          <span class="stats-bar__label">sources active</span>
+        </div>
+        <div class="stats-bar__item">
+          <span class="stats-bar__dot stats-bar__dot--info"></span>
+          <span class="stats-bar__value" id="filteredCount">-</span>
+          <span class="stats-bar__label">showing</span>
+        </div>
+      </section>
+      <section class="filters-bar" aria-label="Job filters">
+        <div class="filters-bar__search">
+          <svg class="filters-bar__search-icon" width="14"  height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input type="text" class="filters-bar__search-input" id="searchInput" placeholder="Search titles, companies, locations, tags..." />
+        </div>
+        <div class="filters-bar__group">
+          <span class="filters-bar__label">Source:</span>
+          <button class="filters-bar__button filters-bar__button--active" data-source="all" type="button">
+            All
+          </button>
+          <button class="filters-bar__button" data-source="swissdevjobs" type="button">
+            SwissDevJobs
+          </button>
+          <button class="filters-bar__button" data-source="jobsch" type="button">
+            Jobs.ch
+          </button>
+          <button class="filters-bar__button" data-source="jobscout24" type="button">
+            JobScout24
+          </button>
+          <button class="filters-bar__button" data-source="indeed" type="button">
+            Indeed
+          </button>
+        </div>
+        <button class="filters-bar__clear" id="clearTagButton" type="button" hidden>
+          Clear tag filter
+        </button>
+      </section>
+      <p class="page__result-info" id="resultInfo"></p>
+      <section class="jobs-table" id="tableWrap">
+        <div class="empty-state">
+          <div class="empty-state__icon">🇨🇭</div>
+          <div class="empty-state__title">No jobs loaded yet</div>
+          <div class="empty-state__subtitle">
+            Hit <strong>Refresh Jobs</strong> to scrape the latest developer positions from
+            SwissDevJobs, Jobs.ch, JobScout24, and Indeed.
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="app-footer">
+    Sources:
+    <a class="app-footer__link" href="https://swissdevjobs.ch" target="_blank" rel="noreferrer">SwissDevJobs</a>
+    ·
+    <a class="app-footer__link" href="https://jobs.ch" target="_blank" rel="noreferrer">Jobs.ch</a>
+    ·
+    <a class="app-footer__link" href="https://jobscout24.ch" target="_blank" rel="noreferrer">JobScout24</a>
+    ·
+    <a class="app-footer__link" href="https://indeed.ch" target="_blank" rel="noreferrer">Indeed.ch</a>
+  </footer>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="/scripts/main.js"></script>
+</body>
+</html>

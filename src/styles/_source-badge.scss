@@ -1,0 +1,60 @@
+@use 'variables' as *;
+
+.source-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: 1px solid $border;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  &--swissdevjobs {
+    border-color: rgba(16, 101, 188, 0.3);
+    background: rgba(16, 101, 188, 0.15);
+    color: #5ca0e0;
+  }
+
+  &--swissdevjobs &__dot {
+    background: #1065bc;
+  }
+
+  &--jobsch {
+    border-color: rgba(255, 51, 51, 0.2);
+    background: rgba(255, 51, 51, 0.12);
+    color: #ff5555;
+  }
+
+  &--jobsch &__dot {
+    background: $swiss-red;
+  }
+
+  &--jobscout24 {
+    border-color: rgba(0, 157, 224, 0.2);
+    background: rgba(0, 157, 224, 0.12);
+    color: #00bfff;
+  }
+
+  &--jobscout24 &__dot {
+    background: #009de0;
+  }
+
+  &--indeed {
+    border-color: rgba(44, 94, 255, 0.2);
+    background: rgba(44, 94, 255, 0.12);
+    color: #6e8bff;
+  }
+
+  &--indeed &__dot {
+    background: #2c5eff;
+  }
+}
